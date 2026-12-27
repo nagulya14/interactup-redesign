@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #040712;
+    color: #f1f5f9;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(ellipse 75% 45% at 50% -12%, rgba(139, 92, 246, 0.2), transparent),
+      radial-gradient(ellipse 50% 40% at 92% 18%, rgba(59, 130, 246, 0.14), transparent),
+      radial-gradient(ellipse 45% 35% at 5% 85%, rgba(249, 115, 22, 0.1), transparent);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-navy-900/60 backdrop-blur-xl border border-white/10 shadow-glass;
+  }
+
+  .glass-card {
+    @apply bg-navy-850/65 backdrop-blur-lg border border-white/[0.08] transition-all duration-300;
+  }
+
+  .glass-card-hover {
+    @apply hover:border-violet-electric/45 hover:bg-navy-800/75 hover:shadow-glow-violet;
+  }
+
+  .text-gradient-nexus {
+    @apply bg-gradient-to-r from-white via-violet-bright to-brandBlue-cyan bg-clip-text text-transparent;
+  }
+
+  .text-gradient-brand {
+    @apply bg-gradient-to-r from-brandOrange-bright via-brandOrange to-amber-300 bg-clip-text text-transparent;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-deep via-violet-electric to-brandBlue-electric px-5 py-3 text-sm font-semibold text-white shadow-glow-violet transition-all duration-200 hover:brightness-110 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-bright focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950;
+  }
+
+  .btn-orange {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-brandOrange-deep to-brandOrange px-5 py-3 text-sm font-semibold text-white shadow-glow-orange transition-all duration-200 hover:brightness-110 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brandOrange-bright focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-5 py-3 text-sm font-semibold text-slate-100 backdrop-blur-md transition-all duration-200 hover:border-white/30 hover:bg-white/[0.09] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brandBlue-bright focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950;
+  }
+
+  .section-container {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .eyebrow-badge {
+    @apply inline-flex items-center gap-2 rounded-full border border-violet-electric/35 bg-violet-electric/10 px-3.5 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-violet-bright;
+  }
+}
+
+/* Subtle dot-grid background overlay */
+.nexus-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #040712;
+}
+::-webkit-scrollbar-thumb {
+  background: #192452;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8b5cf6;
+}
